@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Budz – Sittard</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --black-2: #0a0a0a;
+    --black-3: #111111;
+    --black-4: #1a1a1a;
+    --green: #3a8c00;
+    --green-bright: #4db800;
+    --green-dim: #1e4a00;
+    --green-text: #7ee62e;
+    --white: #ffffff;
+    --gray: #888888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--black-3);
+    border-bottom: 2px solid var(--green);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .brand-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .brand-name span { color: var(--green-bright); }
+
+  .brand-tagline {
+    font-size: 0.72rem;
+    color: var(--gray);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+    font-weight: 700;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--green-bright);
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+    line-height: 1;
+  }
+
+  .divider {
+    width: 52px;
+    height: 3px;
+    background: var(--green-bright);
+    margin-bottom: 2.5rem;
+  }
+
+  .strains-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--green-dim);
+    margin-bottom: 4rem;
+  }
+
+  .strain-card {
+    background: var(--black-2);
+    border-right: 1px solid var(--green-dim);
+    border-bottom: 1px solid var(--green-dim);
+    overflow: hidden;
+    transition: background 0.15s;
+  }
+
+  .strain-card:hover { background: var(--black-4); }
+
+  .card-body { padding: 1.1rem 1.2rem 1.3rem; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .strain-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.45rem;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    line-height: 1.05;
+  }
+
+  .strain-sub {
+    font-size: 0.7rem;
+    color: var(--gray);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+
+  .origin-flag { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+
+  .prices-table { width: 100%; border-collapse: collapse; }
+  .prices-table tr { border-top: 1px solid #1c1c1c; }
+  .prices-table tr:first-child { border-top: none; }
+  .prices-table td { padding: 0.42rem 0; font-size: 0.88rem; }
+  .prices-table .weight { color: var(--gray); font-weight: 700; }
+  .prices-table .price {
+    text-align: right;
+    font-family: 'Anton', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--green-text);
+  }
+
+  .bulk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--green-dim);
+  }
+
+  .bulk-card {
+    background: var(--black-2);
+    border-right: 1px solid var(--green-dim);
+    padding: 1.4rem;
+    display: flex;
+    gap: 1rem;
+    transition: background 0.15s;
+  }
+
+  .bulk-card:hover { background: var(--black-4); }
+
+  .bulk-flag { font-size: 2rem; flex-shrink: 0; line-height: 1; padding-top: 2px; }
+  .bulk-info { flex: 1; }
+
+  .bulk-tag {
+    display: inline-block;
+    background: var(--green-dim);
+    color: var(--green-text);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.55rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .bulk-name {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 0.7rem;
+    line-height: 1;
+  }
+
+  .bulk-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+    border-top: 1px solid #1c1c1c;
+  }
+
+  .bulk-row:first-of-type { border-top: none; }
+  .bulk-row .w { color: var(--gray); font-weight: 700; }
+  .bulk-row .p { font-family: 'Anton', sans-serif; color: var(--green-text); letter-spacing: 0.05em; }
+
+  footer {
+    background: var(--black-3);
+    border-top: 2px solid var(--green-dim);
+    text-align: center;
+    padding: 1.8rem 2rem;
+    font-size: 0.72rem;
+    color: #444;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .brand-name { font-size: 1.8rem; }
+    .section-title { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand-name">GAS <span>BUDZ</span></div>
+    <div class="brand-tagline">Premium cannabis · Sittard</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="section-label">Menu</div>
+  <div class="section-title">PREMIUM STRAINS</div>
+  <div class="divider"></div>
+
+  <div class="strains-grid">
+
+    <!-- Amnesia -->
+    <div class="strain-card">
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <div class="strain-name">Amnesia</div>
+            <div class="strain-sub">Sativa · Dutch classic</div>
+          </div>
+          <div class="origin-flag">🇳🇱</div>
+        </div>
+        <table class="prices-table">
+          <tr><td class="weight">2.2g</td><td class="price">€20</td></tr>
+          <tr><td class="weight">5g</td><td class="price">€35</td></tr>
+          <tr><td class="weight">10g</td><td class="price">€65</td></tr>
+          <tr><td class="weight">15g</td><td class="price">€95</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Green Herbert -->
+    <div class="strain-card">
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <div class="strain-name">Green Herbert</div>
+            <div class="strain-sub">Hybrid · USA</div>
+          </div>
+          <div class="origin-flag">🇺🇸</div>
+        </div>
+        <table class="prices-table">
+          <tr><td class="weight">2.0g</td><td class="price">€20</td></tr>
+          <tr><td class="weight">5g</td><td class="price">€40</td></tr>
+          <tr><td class="weight">10g</td><td class="price">€80</td></tr>
+          <tr><td class="weight">15g</td><td class="price">€115</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Mimosa -->
+    <div class="strain-card">
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <div class="strain-name">Mimosa</div>
+            <div class="strain-sub">Sativa · USA</div>
+          </div>
+          <div class="origin-flag">🇺🇸</div>
+        </div>
+        <table class="prices-table">
+          <tr><td class="weight">2.1g</td><td class="price">€20</td></tr>
+          <tr><td class="weight">5g</td><td class="price">€40</td></tr>
+          <tr><td class="weight">10g</td><td class="price">€75</td></tr>
+          <tr><td class="weight">15g</td><td class="price">€110</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Dubai Chocolate -->
+    <div class="strain-card">
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <div class="strain-name">Dubai Chocolate</div>
+            <div class="strain-sub">Hash · Moroccan origin</div>
+          </div>
+          <div class="origin-flag">🇲🇦</div>
+        </div>
+        <table class="prices-table">
+          <tr><td class="weight">2.3g</td><td class="price">€20</td></tr>
+          <tr><td class="weight">5g</td><td class="price">€35</td></tr>
+          <tr><td class="weight">10g</td><td class="price">€65</td></tr>
+          <tr><td class="weight">15g</td><td class="price">€95</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Rainbow Sangria -->
+    <div class="strain-card">
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <div class="strain-name">Rainbow Sangria</div>
+            <div class="strain-sub">Hybrid · USA</div>
+          </div>
+          <div class="origin-flag">🇺🇸</div>
+        </div>
+        <table class="prices-table">
+          <tr><td class="weight">1.9g</td><td class="price">€20</td></tr>
+          <tr><td class="weight">5g</td><td class="price">€45</td></tr>
+          <tr><td class="weight">10g</td><td class="price">€85</td></tr>
+          <tr><td class="weight">15g</td><td class="price">€125</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Now and Later -->
+    <div class="strain-card">
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <div class="strain-name">Now and Later</div>
+            <div class="strain-sub">Hybrid · USA</div>
+          </div>
+          <div class="origin-flag">🇺🇸</div>
+        </div>
+        <table class="prices-table">
+          <tr><td class="weight">1.9g</td><td class="price">€20</td></tr>
+          <tr><td class="weight">5g</td><td class="price">€45</td></tr>
+          <tr><td class="weight">10g</td><td class="price">€85</td></tr>
+          <tr><td class="weight">15g</td><td class="price">€130</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">Wholesale</div>
+  <div class="section-title">BULK PRICING</div>
+  <div class="divider"></div>
+
+  <div class="bulk-grid">
+    <div class="bulk-card">
+      <div class="bulk-flag">🇳🇱</div>
+      <div class="bulk-info">
+        <div class="bulk-tag">bulk</div>
+        <div class="bulk-name">Amnesia</div>
+        <div class="bulk-row"><span class="w">25g</span><span class="p">€145</span></div>
+        <div class="bulk-row"><span class="w">50g</span><span class="p">€255</span></div>
+        <div class="bulk-row"><span class="w">100g</span><span class="p">€490</span></div>
+      </div>
+    </div>
+
+    <div class="bulk-card">
+      <div class="bulk-flag">🇺🇸</div>
+      <div class="bulk-info">
+        <div class="bulk-tag">bulk</div>
+        <div class="bulk-name">Green Herbert</div>
+        <div class="bulk-row"><span class="w">25g</span><span class="p">€165</span></div>
+        <div class="bulk-row"><span class="w">50g</span><span class="p">€290</span></div>
+        <div class="bulk-row"><span class="w">100g</span><span class="p">€580</span></div>
+      </div>
+    </div>
+
+    <div class="bulk-card">
+      <div class="bulk-flag">🇲🇦</div>
+      <div class="bulk-info">
+        <div class="bulk-tag">bulk</div>
+        <div class="bulk-name">Dubai Chocolate</div>
+        <div class="bulk-row"><span class="w">25g</span><span class="p">€125</span></div>
+        <div class="bulk-row"><span class="w">50g</span><span class="p">€240</span></div>
+        <div class="bulk-row"><span class="w">100g</span><span class="p">€460</span></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 Gas Budz · Sittard, Nederland
+</footer>
+
+</body>
+</html>
